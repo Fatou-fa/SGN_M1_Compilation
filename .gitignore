@@ -1,0 +1,17 @@
+# Fichiers générés
+src/lex.yy.c
+src/parser.tab.c
+src/parser.tab.h
+src/sgn
+src/sgn.dSYM/
+
+# LaTeX
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+
+# Mac
+.DS_Store
+__pycache__/
+*.pyc
