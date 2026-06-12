@@ -1,0 +1,1018 @@
+\documentclass[12pt,a4paper]{report}
+
+% ── Encodage et langue ──────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ── Mise en page ────────────────────────────────────────────────────
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{parskip}
+
+% ── Couleurs ────────────────────────────────────────────────────────
+\usepackage[dvipsnames,table]{xcolor}
+\definecolor{bleuFonce}{HTML}{1a2744}
+\definecolor{bleuMoyen}{HTML}{2c4a8c}
+\definecolor{bleuClair}{HTML}{4f8ef7}
+\definecolor{grisClair}{HTML}{f0f4f8}
+\definecolor{grisMoyen}{HTML}{d0d8e4}
+\definecolor{vertCode}{HTML}{2e7d52}
+\definecolor{rougeErr}{HTML}{c0392b}
+
+% ── Polices ─────────────────────────────────────────────────────────
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ── Code source ─────────────────────────────────────────────────────
+\usepackage{listings}
+\usepackage{lstautogobble}
+
+\lstdefinestyle{codeStyle}{
+  backgroundcolor=\color{grisClair},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{bleuMoyen}\bfseries,
+  commentstyle=\color{vertCode}\itshape,
+  stringstyle=\color{rougeErr},
+  numberstyle=\tiny\color{gray},
+  numbers=left,
+  numbersep=8pt,
+  stepnumber=1,
+  breaklines=true,
+  frame=single,
+  frameround=tttt,
+  rulecolor=\color{grisMoyen},
+  tabsize=4,
+  showspaces=false,
+  showstringspaces=false,
+  captionpos=b,
+  autogobble=true,
+  aboveskip=10pt,
+  belowskip=10pt,
+}
+\lstdefinestyle{jsonStyle}{
+  backgroundcolor=\color{grisClair},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{grisMoyen},
+  tabsize=2,
+  showstringspaces=false,
+  aboveskip=10pt,
+  belowskip=10pt,
+}
+\lstset{style=codeStyle}
+
+% ── Tableaux ────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ── Graphiques et boites ─────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,automata,positioning,fit}
+\tcbuselibrary{skins,breakable}
+
+% Boite info
+\newtcolorbox{infobox}{
+  colback=grisClair, colframe=bleuMoyen,
+  arc=4pt, boxrule=1pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+% Boite capture (espace reserve pour une photo)
+\newtcolorbox{capturebox}[1]{
+  colback=white, colframe=bleuClair,
+  arc=4pt, boxrule=1.5pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+  title={\small\textbf{Capture : #1}},
+  fonttitle=\color{bleuMoyen},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=white, colframe=bleuClair}
+}
+
+% ── Liens ───────────────────────────────────────────────────────────
+\usepackage[hidelinks,
+  pdftitle={Rapport SGN - Fatou Fall et Jean Christophe Emmanuel Thiao},
+  pdfauthor={Fatou Fall et Jean Christophe Emmanuel Thiao},
+  pdfsubject={Projet Compilation Master 1}
+]{hyperref}
+
+% ── Titre des sections ───────────────────────────────────────────────
+\titleformat{\chapter}
+  {\normalfont\LARGE\bfseries\color{bleuMoyen}}
+  {\thechapter.}{1em}{}
+  [\color{bleuMoyen}\titlerule\vspace{4pt}]
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{bleuMoyen}}
+  {\thesection}{1em}{}
+  [\color{bleuMoyen}\titlerule]
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{bleuFonce}}
+  {\thesubsection}{1em}{}
+
+\titlespacing*{\chapter}{0pt}{10pt}{20pt}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% ── En-tete / Pied de page ───────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleuMoyen}{\textbf{SGN -- Systeme de Gestion des Notes}}}
+\fancyhead[R]{\small\textcolor{gray}{Fall \& Thiao -- GIT2 2025-2026}}
+\fancyfoot[C]{\small\textcolor{gray}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+% ── Maths ────────────────────────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ── Commande pour espace photo ────────────────────────────────────────
+% Usage : \espacephoto{Titre de la capture}{hauteur}
+\newcommand{\espacephoto}[2]{
+  \begin{center}
+  \begin{tcolorbox}[
+    colback=grisClair!40, colframe=bleuClair,
+    arc=4pt, boxrule=1.5pt,
+    width=\textwidth,
+    height=#2,
+    valign=center,
+    halign=center
+  ]
+    \textcolor{bleuMoyen}{\large $\longrightarrow$ \textbf{#1}}\\[6pt]
+    \textcolor{gray}{\small Remplacer ce bloc par la capture d'ecran correspondante}\\
+    \textcolor{gray}{\small \texttt{\textbackslash includegraphics[width=\textbackslash textwidth]\{captures/nom\_image.png\}}}
+  \end{tcolorbox}
+  \end{center}
+}
+
+% ────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ══════════════════════════════════════════════════════════════════
+%  PAGE DE GARDE
+% ══════════════════════════════════════════════════════════════════
+\begin{titlepage}
+  \pagecolor{bleuFonce}
+  \color{white}
+  \centering
+  \vspace*{2cm}
+
+  {\Large\bfseries PROJET DE FIN DE SEMESTRE\\[0.4em]
+  GIT2  --- Module Compilation}
+
+  \vspace{1.5cm}
+  \noindent\rule{14cm}{1pt}
+  \vspace{0.8cm}
+
+  {\Huge\bfseries Systeme de Gestion des Notes\\[0.3em]}
+  {\large Analyse Lexicale et Syntaxique avec\\[0.2em]
+   \textbf{FLEX, BISON \& Interface Python}}
+
+  \noindent\rule{14cm}{1pt}
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    colback=bleuMoyen!80, colframe=bleuClair,
+    arc=6pt, boxrule=1.5pt
+  ]
+    \centering\color{white}
+    \begin{tabular}{ll}
+      \textbf{Auteurs}          & Fatou Fall \& Jean Christophe Emmanuel Thiao \\[4pt]
+      \textbf{Niveau}           & Genie Informatique et Telecommunication 2 \\[4pt]
+      \textbf{Module}           & Compilation \\[4pt]
+      \textbf{Outils}           & Flex 2.6+, Bison 3.x, Python 3.10+, Tkinter \\[4pt]
+      \textbf{Annee Universitaire} & 2025 -- 2026 \\[4pt]
+      \textbf{Date de rendu}    & 13 Juin 2026 \\
+    \end{tabular}
+  \end{tcolorbox}
+
+  \vspace{2cm}
+  \begin{minipage}{12cm}
+    \small\color{grisClair}
+    \textbf{Resume :} Ce projet implemente un Systeme de Gestion des Notes (SGN)
+    pour les trois premieres annees de Licence. Il comprend un analyseur lexical (Flex),
+    un analyseur syntaxique et semantique (Bison) avec calcul automatique des moyennes,
+    mentions et rangs, et une interface graphique Python (Tkinter) pour charger,
+    editer et analyser des fichiers \texttt{.sgn}, avec export CSV/TXT.
+  \end{minipage}
+
+  \vfill
+  {\small\color{grisMoyen} Institut Polytechnique de Saint-Louis, Universite Gaston Berger de Saint-Louis}
+\end{titlepage}
+
+\pagecolor{white}\color{black}
+
+% ══════════════════════════════════════════════════════════════════
+%  TABLE DES MATIERES
+% ══════════════════════════════════════════════════════════════════
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 1 : INTRODUCTION
+% ══════════════════════════════════════════════════════════════════
+\chapter{Introduction}
+
+\section{Contexte et Motivation}
+
+Dans le cadre du module de \textbf{Compilation du Master 1 Informatique}, ce projet
+consiste a concevoir et implementer un \textbf{Systeme de Gestion des Notes (SGN)}
+pour les trois premieres annees d'une formation universitaire (Licence 1, Licence 2,
+Licence 3). Il met en pratique les concepts fondamentaux des langages formels et de
+la compilation.
+
+\section{Objectifs}
+
+\begin{itemize}
+  \item Definir un \textbf{langage dedie (DSL)} pour la description de notes universitaires
+  \item Ecrire la \textbf{grammaire BNF/EBNF} de ce langage
+  \item Implementer un \textbf{analyseur lexical} avec Flex
+  \item Implementer un \textbf{analyseur syntaxique et semantique} avec Bison
+  \item Construire une \textbf{representation intermediaire} (table de symboles hierarchique)
+  \item Realiser une \textbf{interface graphique} de test en Python (Tkinter)
+\end{itemize}
+
+\section{Organisation du Travail}
+
+Le travail a ete realise en binome. Les taches ont ete reparties comme suit :
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{L{8cm} C{6cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Tache} &
+  \color{white}\textbf{Responsable} \\
+  \midrule
+  Conception de la grammaire BNF            & Les deux \\
+  Analyseur lexical Flex (\texttt{lexer.l}) & Fatou Fall \\
+  Analyseur syntaxique Bison (\texttt{parser.y}) & Jean Christophe E. Thiao \\
+  Verifications semantiques                 & Les deux \\
+  Interface graphique Python                & Fatou Fall \\
+  Pont Python $\leftrightarrow$ C           & Jean Christophe E. Thiao \\
+  Tests et validation                       & Les deux \\
+  Rapport technique                         & Les deux \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 2 : SPECIFICATION DU LANGAGE
+% ══════════════════════════════════════════════════════════════════
+\chapter{Specification du Langage}
+
+\section{Structure du Fichier .sgn}
+
+Le langage \texttt{.sgn} est un \textbf{langage dedie (DSL)} permettant de decrire
+de facon structuree les notes d'etudiants pour les niveaux L1, L2 et L3.
+Un fichier \texttt{.sgn} commence par la declaration de l'annee academique,
+puis liste les blocs \texttt{NIVEAU} contenant des blocs \texttt{ETUDIANT} :
+
+\begin{lstlisting}[language=C, caption={Exemple de fichier .sgn}]
+ANNEE "2025-2026"
+
+NIVEAU L1 {
+    ETUDIANT {
+        MATRICULE : "L1-2025-001"
+        NOM : "DIALLO Mamadou"
+        PRENOM : "Mamadou"
+        SEMESTRE S1 {
+            MODULE "Algorithmique" COEF 3 NOTE 14.5
+            MODULE "Mathematiques" COEF 4 NOTE 12.0
+        }
+        SEMESTRE S2 {
+            MODULE "Programmation C" COEF 3 NOTE 13.5
+        }
+    }
+}
+\end{lstlisting}
+
+\section{Grammaire Formelle BNF}
+
+La grammaire formelle complete du langage \texttt{.sgn} est definie en notation BNF :
+
+\begin{lstlisting}[caption={Grammaire BNF du langage .sgn}]
+<programme>      ::= ANNEE STRING <liste_niveaux>
+<liste_niveaux>  ::= <niveau> | <liste_niveaux> <niveau>
+<niveau>         ::= NIVEAU <id_niveau> '{' <liste_etudiants> '}'
+<id_niveau>      ::= L1 | L2 | L3
+<liste_etudiants>::= <etudiant> | <liste_etudiants> <etudiant>
+<etudiant>       ::= ETUDIANT '{' <champs_etudiant> <liste_semestres> '}'
+<champs_etudiant>::= MATRICULE ':' STRING
+                     NOM ':' STRING
+                     PRENOM ':' STRING
+<liste_semestres>::= <semestre> | <liste_semestres> <semestre>
+<semestre>       ::= SEMESTRE <id_sem> '{' <liste_modules> '}'
+<id_sem>         ::= S1 | S2 | S3 | S4 | S5 | S6
+<liste_modules>  ::= <module> | <liste_modules> <module>
+<module>         ::= MODULE STRING COEF ENTIER NOTE <note_val>
+<note_val>       ::= REEL | ENTIER
+<STRING>         ::= '"' [^"]* '"'
+<REEL>           ::= [0-9]+ '.' [0-9]+
+<ENTIER>         ::= [0-9]+
+\end{lstlisting}
+
+\section{Tokens Lexicaux}
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{L{3cm} L{7cm} L{4cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Token} &
+  \color{white}\textbf{Description} &
+  \color{white}\textbf{Exemple} \\
+  \midrule
+  ANNEE       & Mot-cle de debut de fichier      & \texttt{ANNEE} \\
+  NIVEAU      & Declaration d'un niveau          & \texttt{NIVEAU} \\
+  ETUDIANT    & Bloc etudiant                    & \texttt{ETUDIANT} \\
+  MATRICULE   & Identifiant matricule             & \texttt{MATRICULE} \\
+  NOM/PRENOM  & Champs nominaux                  & \texttt{NOM, PRENOM} \\
+  SEMESTRE    & Declaration d'un semestre        & \texttt{SEMESTRE} \\
+  MODULE      & Declaration d'un module          & \texttt{MODULE} \\
+  COEF        & Coefficient du module            & \texttt{COEF} \\
+  NOTE        & Note obtenue                     & \texttt{NOTE} \\
+  L1/L2/L3    & Identifiants de niveau           & \texttt{L1, L2, L3} \\
+  S1..S6      & Identifiants de semestre         & \texttt{S1, S4} \\
+  REEL        & Nombre reel (point obligatoire)  & \texttt{14.5, 9.0} \\
+  ENTIER      & Nombre entier                    & \texttt{3, 1} \\
+  STRING      & Chaine entre guillemets          & \texttt{"Algorithmique"} \\
+  COMMENTAIRE & Ligne debutant par \texttt{--}   & \texttt{-- commentaire} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 3 : ANALYSEUR LEXICAL FLEX
+% ══════════════════════════════════════════════════════════════════
+\chapter{Implementation Flex --- Analyseur Lexical}
+
+\section{Regles Lexicales}
+
+L'analyseur lexical est implemente dans \texttt{lexer.l}.
+Les expressions regulieres definissent les tokens :
+
+\begin{lstlisting}[language=C, caption={Definitions et regles principales de lexer.l}]
+/* Definitions */
+ESPACE       [ \t\r]+
+SAUT_LIGNE   \n
+COMMENTAIRE  "--"[^\n]*
+ENTIER       [0-9]+
+REEL         [0-9]+\.[0-9]+
+STRING       \"[^\"]*\"
+
+%%
+
+{COMMENTAIRE}  { /* Ignorer les commentaires */ }
+{ESPACE}       { /* Ignorer espaces et tabulations */ }
+{SAUT_LIGNE}   { num_ligne++; }
+
+"ANNEE"        { return ANNEE;    }
+"NIVEAU"       { return NIVEAU;   }
+/* ... autres mots-cles ... */
+
+{REEL}   { yylval.reel   = atof(yytext); return REEL;   }
+{ENTIER} { yylval.entier = atoi(yytext); return ENTIER; }
+{STRING} { int len = strlen(yytext)-2;
+           yylval.chaine = malloc(len+1);
+           strncpy(yylval.chaine, yytext+1, len);
+           return STRING; }
+
+.  { fprintf(stderr,
+       "[ERREUR LEXICALE] Ligne %d : caractere '%s'\n",
+       num_ligne, yytext); }
+\end{lstlisting}
+
+\section{Gestion des Erreurs Lexicales}
+
+\begin{infobox}
+\textbf{Regle importante :} REEL est defini avec un point decimal \textbf{obligatoire}
+(\texttt{[0-9]+\textbackslash.[0-9]+}), ce qui evite l'ambiguite avec ENTIER.
+Flex applique la regle correspondant a la chaine \textbf{la plus longue}.
+Tout caractere non reconnu est capte par la regle \texttt{.} qui continue
+l'analyse sans s'arreter a la premiere erreur.
+\end{infobox}
+
+\section{Tests de Robustesse du Lexeur}
+
+Quatre categories de cas d'erreur ont ete testes :
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{C{0.8cm} L{4.5cm} L{4.5cm} L{4cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Cas} &
+  \color{white}\textbf{Entree incorrecte} &
+  \color{white}\textbf{Fichier de test} &
+  \color{white}\textbf{Sortie attendue} \\
+  \midrule
+  1 & Caracteres \texttt{@} et \texttt{\#} dans le flux &
+    \texttt{test\_erreur\_lex.sgn} &
+    \texttt{[ERREUR LEXICALE] Ligne X} \\
+  2 & Symboles \texttt{\&}, \texttt{;}, \texttt{=}, \texttt{?} hors STRING &
+    \texttt{test\_lex\_operateurs.sgn} &
+    \texttt{[ERREUR LEXICALE]} pour chacun \\
+  3 & Chaine non fermee (guillemet manquant) &
+    \texttt{test\_lex\_chaine\_non\_fermee.sgn} &
+    Chaque caractere signale \\
+  4 & Mot-cle accentue hors STRING &
+    \texttt{test\_lex\_accents.sgn} &
+    Caracteres accentues signales \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Resultats obtenus dans le terminal :}
+
+\begin{lstlisting}[caption={Sortie du lexeur sur les cas d'erreur}]
+=== CAS 1 : Caracteres @ et # ===
+[ERREUR LEXICALE] Ligne 28 : caractere inattendu '@'
+[ERREUR LEXICALE] Ligne 39 : caractere inattendu '#'
+
+=== CAS 2 : Symboles &, ;, =, ? hors STRING ===
+[ERREUR LEXICALE] Ligne 13 : caractere inattendu '&'
+[ERREUR LEXICALE] Ligne 15 : caractere inattendu ';'
+[ERREUR LEXICALE] Ligne 17 : caractere inattendu '='
+[ERREUR LEXICALE] Ligne 19 : caractere inattendu '?'
+
+=== CAS 3 : Chaine non fermee ===
+[ERREUR LEXICALE] Ligne 7 : caractere inattendu 'F'
+[ERREUR LEXICALE] Ligne 7 : caractere inattendu 'A'
+(chaque caractere apres le guillemet ouvrant est signale)
+\end{lstlisting}
+
+% ── ESPACE CAPTURE 1 ─────────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{captures/capture_lex.png}
+  \caption{Tests de robustesse du lexeur --- erreurs lexicales detectees}
+\end{figure}
+
+\section{Diagrammes de Transition}
+
+\subsection{Token REEL --- \texttt{[0-9]+\textbackslash.[0-9]+}}
+
+\begin{center}
+\begin{tikzpicture}[
+  shorten >=1pt, node distance=2.2cm, on grid, auto,
+  every state/.style={fill=grisClair, draw=bleuMoyen, minimum size=1cm}
+]
+  \node[state, initial]   (q0) {$q_0$};
+  \node[state]            (q1) [right=of q0] {$q_1$};
+  \node[state]            (q2) [right=of q1] {$q_2$};
+  \node[state, accepting] (q3) [right=of q2] {$q_3$};
+  \path[->]
+    (q0) edge node {\texttt{[0-9]}} (q1)
+    (q1) edge [loop above] node {\texttt{[0-9]}} ()
+    (q1) edge node {\texttt{.}} (q2)
+    (q2) edge node {\texttt{[0-9]}} (q3)
+    (q3) edge [loop above] node {\texttt{[0-9]}} ();
+\end{tikzpicture}
+\end{center}
+
+\subsection{Token STRING --- \texttt{"[{\^{}}"]+"}}
+
+\begin{center}
+\begin{tikzpicture}[
+  shorten >=1pt, node distance=2.5cm, on grid, auto,
+  every state/.style={fill=grisClair, draw=bleuMoyen, minimum size=1cm}
+]
+  \node[state, initial]   (q0) {$q_0$};
+  \node[state]            (q1) [right=of q0] {$q_1$};
+  \node[state, accepting] (q2) [right=of q1] {$q_2$};
+  \path[->]
+    (q0) edge node {\texttt{"}} (q1)
+    (q1) edge [loop above] node {\texttt{[\^{}"]*}} ()
+    (q1) edge node {\texttt{"}} (q2);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Token COMMENTAIRE --- \texttt{--[{\^{}}\textbackslash n]*}}
+
+\begin{center}
+\begin{tikzpicture}[
+  shorten >=1pt, node distance=2.2cm, on grid, auto,
+  every state/.style={fill=grisClair, draw=bleuMoyen, minimum size=1cm}
+]
+  \node[state, initial]   (q0) {$q_0$};
+  \node[state]            (q1) [right=of q0] {$q_1$};
+  \node[state]            (q2) [right=of q1] {$q_2$};
+  \node[state, accepting] (q3) [right=of q2] {SKIP};
+  \path[->]
+    (q0) edge node {\texttt{-}} (q1)
+    (q1) edge node {\texttt{-}} (q2)
+    (q2) edge [loop above] node {\texttt{[\^{}\textbackslash n]}} ()
+    (q2) edge node {\texttt{\textbackslash n}} (q3);
+\end{tikzpicture}
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 4 : ANALYSEUR SYNTAXIQUE BISON
+% ══════════════════════════════════════════════════════════════════
+\chapter{Implementation Bison --- Analyseur Syntaxique}
+
+\section{Regles de Production Principales}
+
+L'analyseur syntaxique est implemente dans \texttt{parser.y}
+et utilise une grammaire \textbf{LALR(1)} :
+
+\begin{lstlisting}[language=C, caption={Regles principales de parser.y}]
+programme
+    : ANNEE STRING liste_niveaux
+      { strncpy(programme.annee, $2, ...);
+        calculer_rangs(...); generer_json(&programme); }
+
+etudiant
+    : ETUDIANT '{' { /* init etudiant_courant */ }
+      MATRICULE ':' STRING { strncpy(...->matricule, $6,...); }
+      NOM ':' STRING       { strncpy(...->nom, $10,...); }
+      PRENOM ':' STRING    { strncpy(...->prenom, $14,...); }
+      liste_semestres '}'
+      { /* calcul moyenne + mention */ }
+
+note_val : REEL { $$=$1; } | ENTIER { $$=(double)$1; }
+\end{lstlisting}
+
+\section{Actions Semantiques}
+
+Bison utilise des \textbf{actions mid-rule} intercalees dans les regles
+pour initialiser les structures de donnees au fur et a mesure de l'analyse.
+Les variables globales \texttt{niveau\_courant}, \texttt{etudiant\_courant}
+et \texttt{semestre\_courant} servent de pointeurs de contexte.
+
+\section{Verifications Semantiques}
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{L{7cm} L{7cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Verification} &
+  \color{white}\textbf{Message d'erreur} \\
+  \midrule
+  Note hors $[0.0,\, 20.0]$        & \texttt{note X.XX hors intervalle} \\
+  Coefficient $< 1$                 & \texttt{coefficient N invalide (>= 1)} \\
+  Doublon de matricule              & \texttt{matricule 'X' deja present} \\
+  Semestre incoherent (ex: L1$\to$S3) & \texttt{semestre SX incompatible avec LY} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Formules de Calcul}
+
+\textbf{Moyenne ponderee d'un semestre :}
+\begin{equation}
+  \bar{M}_s = \frac{\displaystyle\sum_{i=1}^{n} c_i \times n_i}
+                   {\displaystyle\sum_{i=1}^{n} c_i}
+\end{equation}
+
+\textbf{Moyenne annuelle :}
+\begin{equation}
+  \bar{M}_a = \frac{1}{S} \sum_{s=1}^{S} \bar{M}_s
+\end{equation}
+
+\section{Decisions de Passage}
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{C{5cm} C{4cm} C{4cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Moyenne Annuelle} &
+  \color{white}\textbf{Decision} &
+  \color{white}\textbf{Mention} \\
+  \midrule
+  $\bar{M}_a \geq 16.0$          & Admis   & Tres Bien \\
+  $14.0 \leq \bar{M}_a < 16.0$   & Admis   & Bien \\
+  $12.0 \leq \bar{M}_a < 14.0$   & Admis   & Assez Bien \\
+  $10.0 \leq \bar{M}_a < 12.0$   & Admis   & Passable \\
+  $\bar{M}_a < 10.0$             & Ajourne & --- \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Recuperation d'Erreurs}
+
+Bison fournit le token special \texttt{error} permettant de continuer
+l'analyse meme en presence d'erreurs syntaxiques.
+Notre parseur implemente des regles de recuperation a chaque niveau :
+
+\begin{lstlisting}[language=C, caption={Regles de recuperation d'erreurs}]
+/* Recuperation au niveau programme */
+programme : error liste_niveaux
+    { ajouter_erreur("ERREUR SYNTAXIQUE", num_ligne,
+      "declaration ANNEE manquante"); }
+
+/* Recuperation dans un bloc NIVEAU */
+niveau : NIVEAU id_niveau '{' error '}'
+    { ajouter_erreur(..., "erreur dans le bloc NIVEAU"); }
+
+/* Recuperation dans un MODULE mal forme */
+liste_modules : liste_modules error
+    { ajouter_erreur(..., "MODULE invalide"); yyerrok; }
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 5 : STRUCTURE DE DONNEES
+% ══════════════════════════════════════════════════════════════════
+\chapter{Structure de Donnees --- Table de Symboles}
+
+\section{Hierarchie des Structures}
+
+Le fichier \texttt{symboles.h} definit les structures constituant
+la \textbf{table de symboles hierarchique} :
+
+\begin{lstlisting}[language=C, caption={Structures de donnees dans symboles.h}]
+typedef struct {
+    char   nom[256];
+    int    coef;      /* Coefficient (>= 1)  */
+    double note;      /* Note dans [0, 20]   */
+} Module;
+
+typedef struct {
+    char   id[4];                 /* "S1" .. "S6" */
+    Module modules[MAX_MODULES];
+    int    nb_modules;
+    double moyenne;
+} Semestre;
+
+typedef struct {
+    char      matricule[64];
+    char      nom[128], prenom[128];
+    Semestre  semestres[MAX_SEMESTRES];
+    int       nb_semestres;
+    double    moyenne_annuelle;
+    char      mention[32], decision[16];
+    int       rang;
+} Etudiant;
+
+typedef struct {
+    char     id[4];
+    Etudiant etudiants[MAX_ETUDIANTS];
+    int      nb_etudiants;
+} Niveau;
+
+typedef struct {
+    char   annee[16];
+    Niveau niveaux[MAX_NIVEAUX];
+    int    nb_niveaux;
+} Programme;
+\end{lstlisting}
+
+\begin{infobox}
+\textbf{Choix de conception :} Nous avons opte pour une \textbf{table de symboles
+hierarchique} plutot qu'un AST complet, car le langage SGN ne necessite pas
+de passes multiples. La hierarchie \textit{Programme $\to$ Niveau $\to$ Etudiant
+$\to$ Semestre $\to$ Module} represente directement l'arbre du programme.
+\end{infobox}
+
+\section{Format de Sortie JSON}
+
+\begin{lstlisting}[style=jsonStyle, caption={Format JSON de sortie (conforme section 3.3.2 du sujet)}]
+{
+  "annee": "2025-2026",
+  "niveaux": [
+    {
+      "niveau": "L1",
+      "etudiants": [
+        {
+          "matricule": "L1-2025-001",
+          "nom": "DIALLO Mamadou",
+          "semestres": [
+            { "id": "S1", "modules": [...], "moyenne": 13.85 }
+          ],
+          "moyenne_annuelle": 13.64,
+          "mention": "Assez Bien",
+          "decision": "Admis",
+          "rang": 2
+        }
+      ]
+    }
+  ],
+  "erreurs": []
+}
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 6 : INTERFACE GRAPHIQUE PYTHON
+% ══════════════════════════════════════════════════════════════════
+\chapter{Interface Graphique Python}
+
+\section{Architecture MVC}
+
+L'interface graphique suit un modele \textbf{MVC (Modele-Vue-Controleur)} :
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{L{3.5cm} L{4cm} L{6.5cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Couche} &
+  \color{white}\textbf{Fichier} &
+  \color{white}\textbf{Role} \\
+  \midrule
+  Modele (Model) &
+    \texttt{parser\_bridge.py} &
+    Appel subprocess, parsing JSON, extraction erreurs \\
+  Vue (View) &
+    \texttt{interface.py} &
+    Tous les widgets Tkinter (editeur, tableau, erreurs...) \\
+  Controleur &
+    \texttt{app.py} &
+    Instancie la Vue, gere les evenements, orchestre \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Composants de la Vue (interface.py)}
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{L{4cm} L{10cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Classe} &
+  \color{white}\textbf{Description} \\
+  \midrule
+  \texttt{ConstantesUI}   & Palette de couleurs et polices partagees \\
+  \texttt{VueEntete}      & Bandeau titre avec noms des auteurs \\
+  \texttt{VueBarreOutils} & Boutons d'action + indicateur de statut \\
+  \texttt{VueEditeur}     & Editeur .sgn avec numeros de ligne synchronises \\
+  \texttt{VueTableau}     & Treeview resultats colore (Admis/Ajourne) \\
+  \texttt{VueErreurs}     & Zone de texte coloree pour les diagnostics \\
+  \texttt{VueBarreStatut} & Barre inferieure avec le chemin du fichier \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Fonctionnalites}
+
+\begin{itemize}
+  \item \textbf{Editeur integre} avec numeros de ligne synchronises
+  \item \textbf{Chargement / sauvegarde} de fichiers \texttt{.sgn}
+  \item \textbf{Compilation} du projet Flex/Bison via \texttt{make} (thread separe)
+  \item \textbf{Analyse} : fichier temporaire $\to$ binaire C $\to$ JSON $\to$ affichage
+  \item \textbf{Tableau synthetique} colore : vert = Admis, rouge = Ajourne
+  \item \textbf{Zone d'erreurs} coloree avec type et numero de ligne
+  \item \textbf{Export} en \texttt{.csv} (separateur \texttt{;}) ou \texttt{.txt}
+\end{itemize}
+
+% ── ESPACE CAPTURE 2 ─────────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{captures/capture_interface.png}
+  \caption{Interface graphique SGN --- vue generale}
+\end{figure}
+
+\section{Capture --- Fichier Valide Analyse}
+
+Apres chargement de \texttt{test\_valide.sgn} et clic sur \textbf{Analyser},
+le tableau affiche les 6 etudiants sur 3 niveaux avec leurs moyennes et rangs :
+
+% ── ESPACE CAPTURE 3 ─────────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{captures/capture_tableau.png}
+  \caption{Tableau synthetique des resultats apres analyse de test\_valide.sgn}
+\end{figure}
+
+\section{Capture --- Erreurs Semantiques}
+
+Apres chargement de \texttt{test\_erreur\_sem.sgn} et clic sur \textbf{Analyser},
+la zone rouge affiche les 4 erreurs detectees :
+
+% ── ESPACE CAPTURE 4 ─────────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{captures/capture_erreurs.png}
+  \caption{Zone d'erreurs --- erreurs semantiques detectees}
+\end{figure}
+
+\section{Communication Python $\leftrightarrow$ C}
+
+\begin{lstlisting}[language=Python, caption={parser\_bridge.py --- Appel subprocess}]
+def analyser_contenu(contenu: str) -> dict:
+    # Creation d'un fichier temporaire
+    with tempfile.NamedTemporaryFile(suffix='.sgn', ...) as tmp:
+        tmp.write(contenu)
+        chemin_tmp = tmp.name
+
+    # Appel du binaire C via subprocess
+    result = subprocess.run(
+        [BINARY, chemin_tmp],
+        capture_output=True, text=True, timeout=30
+    )
+
+    # Parsing de la sortie JSON
+    donnees = json.loads(result.stdout)
+    return {"succes": result.returncode == 0,
+            "donnees": donnees,
+            "erreurs": result.stderr}
+\end{lstlisting}
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 7 : TESTS ET VALIDATION
+% ══════════════════════════════════════════════════════════════════
+\chapter{Tests et Validation}
+
+\section{Jeux de Tests}
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{L{4cm} L{2.5cm} L{5.5cm} L{2.5cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Fichier} &
+  \color{white}\textbf{Type} &
+  \color{white}\textbf{Description} &
+  \color{white}\textbf{Resultat} \\
+  \midrule
+  \texttt{test\_valide.sgn}      & Nominal &
+    3 niveaux, 6 etudiants, donnees correctes & JSON, 0 erreur \\
+  \texttt{test\_erreur\_lex.sgn} & Lex &
+    Caracteres \texttt{@} et \texttt{\#} invalides & Erreur L.X \\
+  \texttt{test\_erreur\_syn.sgn} & Syn &
+    PRENOM manquant, COEF sans valeur & Erreur L.X \\
+  \texttt{test\_erreur\_sem.sgn} & Sem &
+    Note=25, Coef=0, doublon, S3 dans L1 & 4 erreurs \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Capture --- Compilation Reussie}
+
+% ── ESPACE CAPTURE 5 ─────────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{captures/capture_make.png}
+  \caption{Compilation reussie avec \texttt{make} --- bison, flex, gcc}
+\end{figure}
+
+\section{Resultat du Test Valide}
+
+\begin{lstlisting}[style=jsonStyle, caption={Sortie JSON pour test\_valide.sgn}]
+$ ./sgn tests/test_valide.sgn
+{
+  "annee": "2025-2026",
+  "niveaux": [
+    { "niveau": "L1", "etudiants": [
+        { "nom": "FALL Aminata",   "moyenne_annuelle": 17.49,
+          "mention": "Tres Bien",  "decision": "Admis", "rang": 1 },
+        { "nom": "DIALLO Mamadou", "moyenne_annuelle": 13.64,
+          "mention": "Assez Bien", "decision": "Admis", "rang": 2 },
+        { "nom": "NDIAYE Fatou",   "moyenne_annuelle": 9.78,
+          "mention": "",           "decision": "Ajourne", "rang": 3 }
+      ]
+    }
+  ],
+  "erreurs": []
+}
+\end{lstlisting}
+
+% ── ESPACE CAPTURE 6 ─────────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{captures/capture_json.png}
+  \caption{Sortie JSON complete --- \texttt{erreurs: []}, 6 etudiants}
+\end{figure}
+
+\section{Resultat du Test Semantique}
+
+\begin{lstlisting}[caption={4 erreurs detectees pour test\_erreur\_sem.sgn}]
+[ERREUR SEMANTIQUE] Ligne 13 : note 25.00 hors intervalle [0.0,20.0]
+[ERREUR SEMANTIQUE] Ligne 15 : coefficient 0 invalide (>= 1)
+[ERREUR SEMANTIQUE] Ligne 20 : semestre S3 incompatible avec niveau L1
+[ERREUR SEMANTIQUE] Ligne 25 : matricule 'L1-2025-001' deja present
+\end{lstlisting}
+
+\section{Export CSV --- Resultats Verifies}
+
+L'export CSV produit pour \texttt{test\_valide.sgn} :
+
+\begin{lstlisting}[caption={Contenu du fichier CSV exporte}]
+Matricule;Nom;Prenom;Niveau;Semestres;Moy. Annuelle;Mention;Decision;Rang
+L1-2025-003;FALL Aminata;Aminata;L1;S1, S2;17.49;Tres Bien;Admis;1
+L1-2025-001;DIALLO Mamadou;Mamadou;L1;S1, S2;13.64;Assez Bien;Admis;2
+L1-2025-002;NDIAYE Fatou;Fatou;L1;S1, S2;9.78;;Ajourne;3
+L2-2024-010;SALL Ibrahim;Ibrahim;L2;S3, S4;14.20;Bien;Admis;1
+L2-2024-011;GUEYE Mariama;Mariama;L2;S3, S4;10.68;Passable;Admis;2
+L3-2023-020;BA Ousmane;Ousmane;L3;S5, S6;15.62;Bien;Admis;1
+\end{lstlisting}
+
+% ── ESPACE CAPTURE 7 ─────────────────────────────────────────────────
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{captures/capture_csv.png}
+  \caption{Fichier CSV exporte ouvert dans un tableur}
+\end{figure}
+
+\section{Verification Manuelle des Calculs}
+
+Pour l'etudiant \textbf{DIALLO Mamadou} (L1, S1) :
+
+\begin{center}
+\rowcolors{2}{grisClair}{white}
+\begin{tabular}{L{5cm} C{2cm} C{2cm} C{3cm}}
+  \toprule
+  \rowcolor{bleuMoyen}\color{white}\textbf{Module} &
+  \color{white}$c_i$ & \color{white}$n_i$ &
+  \color{white}$c_i \times n_i$ \\
+  \midrule
+  Algorithmique  & 3 & 14.5 & 43.5 \\
+  Mathematiques  & 4 & 12.0 & 48.0 \\
+  Architecture   & 2 & 16.0 & 32.0 \\
+  Anglais        & 1 & 15.0 & 15.0 \\
+  \midrule
+  \textbf{Total} & \textbf{10} & --- & \textbf{138.5} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+$$\bar{M}_{S1} = \frac{138.5}{10} = \mathbf{13.85}$$
+
+Resultat conforme a la sortie du programme.
+
+% ══════════════════════════════════════════════════════════════════
+%  CHAPITRE 8 : CONCLUSION
+% ══════════════════════════════════════════════════════════════════
+\chapter{Conclusion}
+
+\section{Bilan des Realisations}
+
+Ce projet nous a permis de mettre en pratique l'ensemble des concepts du module
+de Compilation : conception d'un DSL, analyseur lexical Flex, analyseur syntaxique
+et semantique Bison, construction d'une table de symboles, et integration dans
+une interface graphique Python.
+
+\begin{itemize}
+  \item[$\checkmark$] Analyseur Flex : tous les tokens reconnus,
+        erreurs signalees avec numero de ligne
+  \item[$\checkmark$] Analyseur Bison : grammaire BNF complete,
+        4 verifications semantiques, recuperation d'erreurs
+  \item[$\checkmark$] Calculs corrects : moyennes ponderees, rangs,
+        mentions (verifies manuellement et par export CSV)
+  \item[$\checkmark$] Sortie JSON conforme au sujet (\texttt{erreurs: []})
+  \item[$\checkmark$] Interface Tkinter MVC : editeur, tableau colore,
+        export CSV/TXT, threading non-bloquant
+  \item[$\checkmark$] Compilation sans erreur avec \texttt{make}
+  \item[$\checkmark$] 7 jeux de tests documentes
+\end{itemize}
+
+\section{Difficultes Rencontrees}
+
+\begin{itemize}
+  \item \textbf{Ambiguite REEL/ENTIER :} le patron \texttt{[0-9]+([.][0-9]+)?}
+        reconnaissait les entiers comme des REEL. Resolu en imposant le point
+        decimal obligatoire pour REEL.
+
+  \item \textbf{Numerotation \$N avec mid-rule actions :} les actions intercalees
+        decalent les indices \$N. Resolu par un comptage precis et des tests.
+
+  \item \textbf{Encodage UTF-8 dans Flex :} les caracteres accentues dans la
+        section des regles provoquaient des erreurs. Resolu en utilisant uniquement
+        l'ASCII dans les regles Flex.
+
+  \item \textbf{Threading Tkinter :} les operations longues bloquaient l'interface.
+        Resolu avec \texttt{threading.Thread} et \texttt{self.after()}.
+\end{itemize}
+
+
+
+\vspace{2cm}
+
+\begin{center}
+\begin{tabular}{C{7cm} C{7cm}}
+  \textbf{Fatou Fall} & \textbf{Jean Christophe Emmanuel Thiao} \\[0.5em]
+  GIT2 IPSL & GIT2 IPSL \\[0.5em]
+\end{tabular}
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════
+%  REFERENCES
+% ══════════════════════════════════════════════════════════════════
+\begin{thebibliography}{9}
+  \bibitem{levine} John Levine,
+    \textit{Flex \& Bison}, O'Reilly, 2009.
+
+  \bibitem{dragon} Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman,
+    \textit{Compilers: Principles, Techniques, and Tools}, Pearson, 2006.
+
+  \bibitem{flex-doc} Documentation officielle Flex,
+    \url{https://github.com/westes/flex}
+
+  \bibitem{bison-doc} Documentation officielle Bison,
+    \url{https://www.gnu.org/software/bison/manual/}
+
+  \bibitem{subprocess} Python subprocess,
+    \url{https://docs.python.org/3/library/subprocess.html}
+\end{thebibliography}
+
+\end{document}

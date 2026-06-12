@@ -1,0 +1,22 @@
+-- Test : operateurs et symboles non reconnus hors STRING
+-- Attendu : [ERREUR LEXICALE] pour chaque symbole invalide
+
+ANNEE "2025-2026"
+
+NIVEAU L1 {
+    ETUDIANT {
+        MATRICULE : "L1-001"
+        NOM : "FALL Fatou"
+        PRENOM : "Fatou"
+        SEMESTRE S1 {
+            -- Esperluette (&) hors STRING
+            MODULE "Algorithmique" & COEF 3 NOTE 14.5
+            -- Point-virgule (;) hors STRING
+            MODULE "Mathematiques" ; COEF 4 NOTE 12.0
+            -- Signe egal (=) hors STRING
+            MODULE "Architecture" = COEF 2 NOTE 16.0
+            -- Point d'interrogation (?) hors STRING
+            MODULE "Anglais" ? COEF 1 NOTE 15.0
+        }
+    }
+}

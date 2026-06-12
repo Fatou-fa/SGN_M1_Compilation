@@ -1,0 +1,32 @@
+-- Test erreurs sémantiques
+-- Note hors intervalle, doublon matricule, semestre incohérent
+
+ANNEE "2025-2026"
+
+NIVEAU L1 {
+    ETUDIANT {
+        MATRICULE : "L1-2025-001"
+        NOM : "DIALLO Mamadou"
+        PRENOM : "Mamadou"
+        SEMESTRE S1 {
+            -- Note hors intervalle [0, 20] :
+            MODULE "Algorithmique" COEF 3 NOTE 25.0
+            -- Coefficient invalide (0) :
+            MODULE "Mathematiques" COEF 0 NOTE 12.0
+            MODULE "Architecture" COEF 2 NOTE 16.0
+        }
+        -- Semestre incohérent (S3 dans un niveau L1) :
+        SEMESTRE S3 {
+            MODULE "POO Java" COEF 3 NOTE 14.0
+        }
+    }
+    -- Doublon de matricule :
+    ETUDIANT {
+        MATRICULE : "L1-2025-001"
+        NOM : "FALL Cheikh"
+        PRENOM : "Cheikh"
+        SEMESTRE S1 {
+            MODULE "Algorithmique" COEF 3 NOTE 10.0
+        }
+    }
+}

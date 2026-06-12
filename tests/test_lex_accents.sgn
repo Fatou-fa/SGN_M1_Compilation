@@ -1,0 +1,14 @@
+-- Test : caracteres accentues hors d'une chaine STRING
+-- Attendu : [ERREUR LEXICALE] pour les caracteres accentues hors guillemets
+
+ANNEE "2025-2026"
+NIVEÀU L1 {
+    ÉTUDIANT {
+        MATRICULE : "L1-001"
+        NOM : "FALL Fatou"
+        PRÉNOM : "Fatou"
+        SEMESTRE S1 {
+            MODULE "Algorithmique" COEF 3 NOTE 14.5
+        }
+    }
+}

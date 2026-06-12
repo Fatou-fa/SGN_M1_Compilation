@@ -1,0 +1,59 @@
+-- ================================================================
+-- test_erreur_lex.sgn : Tests de robustesse du lexeur
+-- Auteurs : Fatou Fall & Jean Christophe Emmanuel Thiao
+-- Date    : Juin 2026
+-- Module  : Compilation - Master 1 Informatique
+--
+-- Ce fichier teste la robustesse de l'analyseur lexical face
+-- a des entrees incorrectes. Chaque section documente le cas
+-- d'erreur teste et le comportement attendu du lexeur.
+-- ================================================================
+
+ANNEE "2025-2026"
+
+-- ----------------------------------------------------------------
+-- CAS 1 : Caracteres speciaux non autorises dans le flux
+-- Attendu : [ERREUR LEXICALE] Ligne X : caractere inattendu '@'
+-- ----------------------------------------------------------------
+NIVEAU L1 {
+    ETUDIANT {
+        MATRICULE : "L1-2025-001"
+        NOM : "DIALLO Mamadou"
+        PRENOM : "Mamadou"
+        SEMESTRE S1 {
+            MODULE "Algo@rithmique" COEF 3 NOTE 14.5
+        }
+    }
+}
+
+-- ----------------------------------------------------------------
+-- CAS 2 : Symbole diese (#) non reconnu
+-- Attendu : [ERREUR LEXICALE] Ligne X : caractere inattendu '#'
+-- ----------------------------------------------------------------
+NIVEAU L2 {
+    ETUDIANT {
+        MATRICULE : "L2-2024-010"
+        NOM : "SALL Ibrahim"
+        PRENOM : "Ibrahim"
+        SEMESTRE S3 {
+            # MODULE "Bases de Donnees" COEF 3 NOTE 15.0
+            MODULE "POO Java" COEF 4 NOTE 13.0
+        }
+    }
+}
+
+-- ----------------------------------------------------------------
+-- CAS 3 : Point d'exclamation (!) non reconnu
+-- Attendu : [ERREUR LEXICALE] Ligne X : caractere inattendu '!'
+-- ----------------------------------------------------------------
+NIVEAU L3 {
+    ETUDIANT {
+        MATRICULE : "L3-2023-020"
+        NOM : "BA Ousmane"
+        PRENOM : "Ousmane"
+        SEMESTRE S5 {
+            MODULE "Compilation!" COEF 4 NOTE 16.0
+            MODULE "Intelligence Artificielle" COEF 3 NOTE 14.5
+        }
+    }
+}

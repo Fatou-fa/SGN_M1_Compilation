@@ -1,0 +1,14 @@
+-- Test : chaine de caracteres non fermee (guillemet manquant)
+-- Attendu : le lexeur lit jusqu'a la fin de ligne sans trouver le guillemet fermant
+
+ANNEE "2025-2026"
+NIVEAU L1 {
+    ETUDIANT {
+        MATRICULE : "L1-001
+        NOM : "FALL Fatou"
+        PRENOM : "Fatou"
+        SEMESTRE S1 {
+            MODULE "Algorithmique" COEF 3 NOTE 14.5
+        }
+    }
+}

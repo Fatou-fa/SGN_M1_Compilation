@@ -1,0 +1,24 @@
+-- Test erreurs syntaxiques
+-- Accolades manquantes et structure incorrecte
+
+ANNEE "2025-2026"
+
+NIVEAU L1 {
+    ETUDIANT {
+        MATRICULE : "L1-2025-001"
+        NOM : "DIALLO Mamadou"
+        -- PRENOM manquant (erreur syntaxique)
+        SEMESTRE S1 {
+            MODULE "Algorithmique" COEF 3 NOTE 14.5
+        }
+    -- Accolade fermante manquante pour ETUDIANT
+    ETUDIANT {
+        MATRICULE : "L1-2025-002"
+        NOM : "NDIAYE Fatou"
+        PRENOM : "Fatou"
+        SEMESTRE S1 {
+            MODULE "Algorithmique" COEF NOTE 9.5
+            -- ENTIER manquant après COEF (erreur syntaxique)
+        }
+    }
+}
